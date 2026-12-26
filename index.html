@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>@view-transition{navigation:auto}</style>
+<title>Evenfar, a car showroom that is a tower</title>
+<meta name="description" content="Eight hybrid cars live in a glass tower. Pick a floor, the lift brings your car down, and you light it yourself. A concept with invented cars.">
+<meta property="og:type" content="website"><meta property="og:title" content="Evenfar, a car showroom that is a tower"><meta property="og:description" content="Eight hybrid cars live in a glass tower. Pick a floor, the lift brings your car down, and you light it yourself. A concept with invented cars."><meta property="og:url" content="https://servicecentrnational003-afk.github.io/evenfar-concept/"><meta property="og:image" content="https://servicecentrnational003-afk.github.io/evenfar-concept/promo/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230b1220' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23f3d7ad' d='M7 5h3v22H7zm5 0h3v22h-3zm5 0h3v22h-3zm5 0h3v22h-3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@300..800&family=Sofia+Sans:wght@400..600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="fetch" href="img/street.webp" crossorigin>
+</head>
+<body data-scene="street" data-film>
+<a class="skip" href="#floors">Skip to the floors</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <button class="brand" id="home" type="button" aria-label="Evenfar, back to the street"><svg viewBox="0 0 300 88" aria-hidden="true" fill="currentColor"><path d="M1.5 45.5C3 40 8 36.6 14 34.6C26 30.4 44 28 62 26.6C76 25.6 90 25.8 98 23C108 19 118 11 130 5.6C140 1.6 150 .4 164 .4C186 .4 206 4.4 224 11.2C240 17.4 256 25.6 270 29.2C280 31.6 290 32.2 299 33.4L298 36.2C288 35.6 278 35 268 32.8C253 29.4 238 21.6 222 15.4C204 8.6 186 4.8 164 4.8C151 4.8 142 5.8 132.5 9.6C120 15 111 23 100 27.4C91 30.6 77 29.8 62.5 30.8C44 32.2 27 34.2 15.5 38.2C10 40.2 6 42.4 4 46.5z"/><path d="M295.5 41.500H299L291.5 69L280 73.500V70L288.5 66.500z"/><g fill="none" stroke="currentColor" stroke-width="4.6"><circle cx="50" cy="64" r="20.7"/><circle cx="247" cy="64" r="20.7"/></g><g class="lamp"><path d="M3.5 50.500H7.300L14 73H10.200z"/><path d="M10.5 50.500H14.300L21 73H17.200z"/></g><text x="148.5" y="74" text-anchor="middle">Evenfar</text></svg></button>
+  <nav class="pages" aria-label="Pages"><a href="cars.html">All eight</a><a href="technology.html">Technology</a><a href="tower.html">The tower</a></nav>
+  <div class="audio" id="audio" role="group" aria-label="Sound">
+    <label class="music"><span>Music</span><input id="volume" type="range" min="0" max="100" step="5" value="70" aria-label="Music volume"></label>
+    <button class="sound" id="sound" type="button">Sound is off</button>
+  </div>
+</header>
+<main>
+  <section class="street" id="street">
+    <h1><span>Eight cars,</span> <span>one lift</span></h1>
+    <p>There is no lot to walk and nobody follows you around. Pick a floor and the car comes down to you.</p>
+    <button class="glass" id="up" type="button"><b>Go up to the cars</b></button>
+  </section>
+  <section class="car" id="car" aria-live="polite" hidden>
+    <h2 id="kind"></h2>
+    <p id="line"></p>
+    <dl><div><dt>Seats</dt><dd id="seats"></dd></div><div><dt>On the battery</dt><dd id="ev"></dd></div><div><dt>With the engine</dt><dd id="all"></dd></div><div><dt>Price</dt><dd id="price"></dd></div></dl>
+    <div class="held" id="held" hidden><p id="heldfor"></p><a id="calendar" href="#">Add to calendar</a><button id="letgo" type="button">Let it go</button></div>
+    <p class="vh" id="told2" role="status"></p>
+    <button class="glass" id="bring" type="button"><b>Bring it down</b></button>
+  </section>
+  <nav class="floors" id="floors" aria-label="Floors" hidden></nav>
+  <section class="light" id="light" hidden>
+    <button class="glass hold" id="hold" type="button"><i aria-hidden="true"></i><b>Hold to wake it up</b></button>
+  </section>
+  <section class="lit" id="lit" hidden>
+    <h2 id="kind2"></h2>
+    <p class="cabin" id="cabin"></p>
+    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Cabin light" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><span aria-hidden="true">Turn for light</span></div>
+    <p class="hint" id="hint" hidden>Drag the car to turn it</p>
+    <input class="dial" id="dial" type="range" min="0" max="360" step="5" value="35" aria-label="Turn the car">
+    <div class="ray" id="ray" hidden>
+      <p class="total"><b id="mph">0</b> <span>mph</span></p>
+      <p class="flow" id="flow" aria-live="polite"></p>
+      <button class="glass hold" id="pedal" type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Hold to drive</b></button>
+    </div>
+    <div class="parts" id="parts" hidden><p>Engine<span> and generator</span></p><p>Battery <b id="level"></b></p><p>Motor</p></div>
+    <div class="turn" role="group" aria-label="Side of the car"></div>
+    <div class="spots" id="spots"></div>
+    <div class="near" id="near" role="group" aria-label="Details" hidden>
+      <div class="says" aria-live="polite"><h3 id="nearname"></h3><p id="nearline"></p></div>
+      <div class="nears" id="nears"></div>
+      <div class="ways"><button class="glass" id="lamp" type="button"><b>Light off</b></button><button class="glass" id="far" type="button"><b>Step back</b></button></div>
+    </div>
+    <form class="build" id="build" aria-label="Paint and extras" hidden>
+      <p class="total"><span class="vh">Total</span><b id="total"></b></p>
+      <fieldset class="paints"><legend class="vh">Paint</legend>
+        <p class="coat" aria-hidden="true"><b id="coat"></b> <span id="coatcost"></span></p>
+        <div class="slats" id="slats"></div>
+      </fieldset>
+      <fieldset class="extras"><legend class="vh">Extras</legend><div id="extras"></div></fieldset>
+      <p class="vh" id="told" role="status"></p>
+    </form>
+    <form class="build drive" id="drive" aria-label="Test drive" novalidate hidden>
+      <p class="total" aria-live="polite"><b id="when"></b></p>
+      <fieldset class="paints"><legend class="vh">Day</legend>
+        <p class="coat"><span id="date"></span></p>
+        <div class="days" id="days"></div>
+      </fieldset>
+      <div class="extras">
+        <fieldset><legend class="vh">Time</legend><div class="hours" id="hours"></div></fieldset>
+        <div class="who"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="given-name" maxlength="40" required aria-describedby="wrong note"></div>
+        <p class="wrong" id="wrong" role="alert"></p>
+        <p class="note" id="note">Concept site: nothing is sent, it stays on this device.</p>
+      </div>
+    </form>
+    <div class="deck">
+      <button class="glass" id="book" type="button"><b>Book a test drive</b></button>
+      <button class="glass" id="hold2" type="submit" form="drive" hidden><b>Hold it for me</b></button>
+      <button class="glass" id="notnow" type="button" hidden><b>Not now</b></button>
+      <button class="glass" id="make" type="button" aria-expanded="false" aria-controls="build"><b>Make it yours</b></button>
+      <button class="glass" id="back" type="button"><b>Send it back</b></button>
+    </div>
+  </section>
+  <button class="skipfilm" id="skip" type="button" hidden>Skip the opening</button>
+  <p class="say" id="say" role="status"></p>
+</main>
+<p class="small">Evenfar is a concept. The brand, the cars and the prices are invented.</p>
+<noscript><p class="say on">This showroom needs JavaScript to run the lift.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

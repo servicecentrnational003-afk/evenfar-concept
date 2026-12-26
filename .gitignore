@@ -1,0 +1,4 @@
+src/
+tools/
+promo/*
+!promo/cover.jpg

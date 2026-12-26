@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>@view-transition{navigation:auto}</style>
+<title>All eight cars, Evenfar</title>
+<meta name="description" content="Eight hybrid cars drive to their own result: miles on the battery, price, sprint to 60 and length. Put any two next to each other at the same scale.">
+<meta property="og:type" content="website"><meta property="og:title" content="All eight cars, Evenfar"><meta property="og:description" content="Eight hybrid cars drive to their own result: miles on the battery, price, sprint to 60 and length. Put any two next to each other at the same scale."><meta property="og:url" content="https://servicecentrnational003-afk.github.io/evenfar-concept/cars.html"><meta property="og:image" content="https://servicecentrnational003-afk.github.io/evenfar-concept/promo/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230b1220' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23f3d7ad' d='M7 5h3v22H7zm5 0h3v22h-3zm5 0h3v22h-3zm5 0h3v22h-3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@300..800&family=Sofia+Sans:wght@400..600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page" data-page="cars">
+<a class="skip" href="#main">Skip to the page</a>
+<header>
+  <a class="brand" href="./" aria-label="Evenfar, back to the street"><svg viewBox="0 0 300 88" aria-hidden="true" fill="currentColor"><path d="M1.5 45.5C3 40 8 36.6 14 34.6C26 30.4 44 28 62 26.6C76 25.6 90 25.8 98 23C108 19 118 11 130 5.6C140 1.6 150 .4 164 .4C186 .4 206 4.4 224 11.2C240 17.4 256 25.6 270 29.2C280 31.6 290 32.2 299 33.4L298 36.2C288 35.6 278 35 268 32.8C253 29.4 238 21.6 222 15.4C204 8.6 186 4.8 164 4.8C151 4.8 142 5.8 132.5 9.6C120 15 111 23 100 27.4C91 30.6 77 29.8 62.5 30.8C44 32.2 27 34.2 15.5 38.2C10 40.2 6 42.4 4 46.5z"/><path d="M295.5 41.500H299L291.5 69L280 73.500V70L288.5 66.500z"/><g fill="none" stroke="currentColor" stroke-width="4.6"><circle cx="50" cy="64" r="20.7"/><circle cx="247" cy="64" r="20.7"/></g><g class="lamp"><path d="M3.5 50.500H7.300L14 73H10.200z"/><path d="M10.5 50.500H14.300L21 73H17.200z"/></g><text x="148.5" y="74" text-anchor="middle">Evenfar</text></svg></a>
+  <nav class="pages" aria-label="Pages"><a href="cars.html" aria-current="page">All eight</a><a href="technology.html">Technology</a><a href="tower.html">The tower</a></nav>
+  <div class="audio" id="audio" role="group" aria-label="Sound">
+    <label class="music"><span>Music</span><input id="volume" type="range" min="0" max="100" step="5" value="70" aria-label="Music volume"></label>
+    <button class="sound" id="sound" type="button">Sound is off</button>
+  </div>
+</header>
+<main id="main">
+<section class="race" aria-labelledby="race">
+  <div class="ask">
+    <h1 id="race">How far, how fast, how much</h1>
+    <div class="turn" role="group" aria-label="What to compare" id="by"></div>
+  </div>
+  <p class="says" id="says" aria-live="polite"></p>
+  <ol class="lanes" id="lanes"></ol>
+</section>
+<section class="pair" aria-labelledby="pairh">
+  <h2 id="pairh">Two in one hall</h2>
+  <p class="lead">Same hall, same camera, same scale. Drag the light and one car turns into the other.</p>
+  <figure class="stage" id="stage">
+    <img id="pa" width="1920" height="1080" alt=""><img id="pb" width="1920" height="1080" alt="">
+    <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="la"/><path id="lb"/></svg>
+    <span class="ray" aria-hidden="true"></span>
+    <input id="wipe" type="range" min="0" max="100" value="52" aria-label="Move the light between the two cars">
+  </figure>
+  <div class="picks"><fieldset id="left"><legend>Left of the light</legend></fieldset><fieldset id="right"><legend>Right of the light</legend></fieldset></div>
+  <div class="verdict"><p id="verdict" aria-live="polite"></p><div class="go"><a class="glass" id="goa"></a><a class="glass" id="gob"></a></div></div>
+</section>
+<section class="facts" aria-labelledby="factsh">
+  <h2 id="factsh">All the numbers</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="factsh"><table id="table"></table></div>
+</section>
+</main>
+<footer>
+  <a class="glass" href="./"><b>Back to the lift</b></a>
+  <p>Evenfar is a concept. The brand, the cars and the prices are invented.</p>
+</footer>
+<script type="module" src="js/page-cars.js"></script>
+</body>
+</html>
