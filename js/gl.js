@@ -164,7 +164,9 @@ vec3 alive(vec3 c, vec2 p){ vec2 P=p*vec2(1920.,1080.), s=(P-uScr.xy)/(uScr.zw-u
 // what is outside: the lights of the garage go out, a gate lifts ahead, you roll through it into the night and stop
 uniform sampler2D tGlass, tNight; uniform float uTrip; uniform vec4 uGate, uRoad; uniform vec3 uVp;   // gate: lifted, half size, garage light, wetness; road: way left to roll, scale, mirrored, lamps passing; vp: x, y in the cabin photo, y in the night photo
 float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
-vec3 night(vec2 d){ d.x*=uRoad.z; float r=length(d*vec2(1.,.72)); d*=uRoad.y/(1.-min(r*uRoad.x,.85)); vec2 u=vec2(.5,uVp.z)+d*vec2(1.,.84375); u=clamp(u,.002,.998); vec3 c=texture(tNight,u).rgb; float l=max(c.r,max(c.g,c.b)); vec2 cell=floor(u*vec2(150.,100.)); float k=h21(cell); c*=1.+.22*smoothstep(.35,.8,l)*sin(uTime*(.6+k*2.6)+k*40.); return c; }
+float one(vec2 i){ float k=h21(i); return sin(uTime*(.6+k*2.6)+k*40.); }
+float blink(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(one(i),one(i+vec2(1.,0.)),f.x),mix(one(i+vec2(0.,1.)),one(i+vec2(1.,1.)),f.x),f.y); }
+vec3 night(vec2 d){ d.x*=uRoad.z; float r=length(d*vec2(1.,.72)); d*=uRoad.y/(1.-min(r*uRoad.x,.85)); vec2 u=vec2(.5,uVp.z)+d*vec2(1.,.84375); u=clamp(u,.002,.998); vec3 c=texture(tNight,u).rgb; float l=max(c.r,max(c.g,c.b)); if(l>.62) c*=1.+.20*smoothstep(.62,.95,l)*blink(u*vec2(150.,100.)); return c; }
 // water on the glass: beads that sit, each one a small lens with the street upside down in it
 vec3 beads(vec2 P, float n, float seed){ vec2 g=P*n, id=floor(g), f=fract(g)-.5; float k=h21(id+seed), k2=h21(id*1.7+seed+3.); vec2 o=(vec2(k,k2)-.5)*.62; float s=mix(.12,.28,k2*k2)*step(.42,h21(id+seed+9.)); vec2 e=(f-o)*vec2(1.,.86); float d=length(e); return vec3(e/max(s,.001),smoothstep(s,s*.72,d)*step(.001,s)); }
 vec3 outside(sampler2D t, vec3 garage, vec2 w, vec2 p){ vec2 d=w-uVp.xy; vec3 c=garage*uGate.z; float a=1.7778;
